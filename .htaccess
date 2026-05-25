@@ -1,0 +1,10 @@
+RewriteEngine On
+
+# API URL Güzelleştirme
+RewriteRule ^v1/payments$ api/process-payment.php [L,QSA]
+RewriteRule ^v1/payment-links$ api/create-link.php [L,QSA]
+
+# PHP uzantısını gizle (opsiyonel)
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}\.php -f
+RewriteRule ^(.*)$ $1.php [L]
